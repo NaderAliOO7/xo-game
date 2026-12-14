@@ -6,46 +6,18 @@ let board = ["", "", "", "", "", "", "", "", ""];
 let currentPlayer = "X";
 let gameOver = false;
 
+const scoreXEl = document.getElementById("scoreX");
+const scoreOEl = document.getElementById("scoreO");
+const scoreDrawEl = document.getElementById("scoreDraw");
+const resetScoresBtn = document.getElementById("resetScores");
 
+let scores = { X: 0, O: 0, draw: 0 };
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+function updateScoreboard() {
+  scoreXEl.textContent = scores.X;
+  scoreOEl.textContent = scores.O;
+  scoreDrawEl.textContent = scores.draw;
+}
 
 
 
@@ -77,6 +49,8 @@ function handleCellClick(event) {
   if (winPattern) {
     statusText.textContent = "Player " + currentPlayer + " wins!";
     gameOver = true;
+        scores[currentPlayer]++;
+    updateScoreboard();
         winPattern.forEach(function (i) {
       cells[i].classList.add("win");
     });
@@ -86,6 +60,8 @@ function handleCellClick(event) {
   if (!board.includes("")) {
     statusText.textContent = "It's a draw!";
     gameOver = true;
+        scores.draw++;
+    updateScoreboard();
     return;
   }
 
@@ -109,3 +85,9 @@ function restartGame() {
 }
 
 restartBtn.addEventListener("click", restartGame);
+
+resetScoresBtn.addEventListener("click", function () {
+  scores = { X: 0, O: 0, draw: 0 };
+  updateScoreboard();
+  restartGame();
+});
