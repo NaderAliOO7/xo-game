@@ -77,6 +77,9 @@ function handleCellClick(event) {
   if (winPattern) {
     statusText.textContent = "Player " + currentPlayer + " wins!";
     gameOver = true;
+        winPattern.forEach(function (i) {
+      cells[i].classList.add("win");
+    });
     return;
   }
 
