@@ -68,10 +68,23 @@ function checkWinner() {
 
 function handleCellClick(event) {
   const index = event.target.dataset.index;
-    if (board[index] !== "" || gameOver) return;
+  if (board[index] !== "" || gameOver) return;
 
   board[index] = currentPlayer;
   event.target.textContent = currentPlayer;
+
+  const winPattern = checkWinner();
+  if (winPattern) {
+    statusText.textContent = "Player " + currentPlayer + " wins!";
+    gameOver = true;
+    return;
+  }
+
+  if (!board.includes("")) {
+    statusText.textContent = "It's a draw!";
+    gameOver = true;
+    return;
+  }
 
   currentPlayer = currentPlayer === "X" ? "O" : "X";
   statusText.textContent = "Player " + currentPlayer + "'s turn";
